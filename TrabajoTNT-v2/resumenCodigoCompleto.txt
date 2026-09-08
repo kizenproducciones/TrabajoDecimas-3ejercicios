@@ -1,0 +1,536 @@
+RESUMEN COMPLETO DEL PROYECTO: TRABAJO TNT
+==========================================
+
+--------------------------------------------------------------------------------
+FUNCIONALIDADES DEL SISTEMA
+--------------------------------------------------------------------------------
+El sistema "Trabajo TNT" es una aplicación Android desarrollada en Kotlin que integra
+tres ejercicios prácticos accesibles desde un menú principal:
+
+1. MENÚ PRINCIPAL (MainActivity):
+   - Punto de entrada de la aplicación.
+   - Presenta la identidad institucional (Logo Virginio Gómez).
+   - Muestra los nombres de los integrantes (Jorge Vera e Ignacio Gaete).
+   - Permite la navegación fluida hacia los tres módulos de ejercicios mediante botones.
+
+2. EJERCICIO 1: CÁLCULO DE PARQUÍMETRO (Ejercicio1):
+   - Calcula el total a pagar por estacionamiento.
+   - Tarifa: $2850 base por los primeros 25 minutos.
+   - Adicional: $28 por cada minuto extra después del minuto 25.
+   - Entrega un desglose detallado del cálculo (Tarifa base, minutos adicionales, total).
+
+3. EJERCICIO 2: CÁLCULO DE VELOCIDAD PROMEDIO (Ejercicio2):
+   - Calcula la velocidad en Kilómetros por Hora (km/hr).
+   - Entrada: Minutos, segundos, centésimas y distancia en metros.
+   - Convierte el tiempo total a horas y la distancia a kilómetros para obtener el resultado.
+   - Muestra un detalle pedagógico de la operación realizada.
+
+4. EJERCICIO 3: OPERACIONES LÓGICAS CON NÚMEROS (Ejercicio3):
+   - Realiza operaciones basadas en el valor de un número ingresado.
+   - Si el número es menor a 50: Se triplica el valor (n * 3).
+   - Si el número es 50 o mayor: Se divide por 4 (n / 4).
+   - Muestra el detalle de la operación lógica aplicada y el resultado formateado.
+
+* CARACTERÍSTICAS TÉCNICAS:
+   - Diseño Edge-to-Edge para una experiencia visual moderna.
+   - Validaciones de entrada (campos vacíos, números positivos).
+   - Navegación bidireccional (Menú -> Ejercicio -> Menú).
+   - Uso de ConstraintLayout para interfaces responsivas.
+
+--------------------------------------------------------------------------------
+ESTRUCTURA DE ARCHIVOS Y CÓDIGO CLAVE
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+Nombre del archivo: MainActivity.kt
+Descripcion: Controlador de la pantalla principal que gestiona la navegación del sistema.
+Enlace a otros archivos: activity_main.xml (Layout), Ejercicio1.kt, Ejercicio2.kt, Ejercicio3.kt.
+Codigo completo:
+--------------------------------------------------------------------------------
+package com.example.trabajotnt
+
+import android.content.Intent
+import android.os.Bundle
+import android.widget.Button
+import androidx.activity.enableEdgeToEdge
+import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
+
+/*
+ * CLASE PRINCIPAL: Punto de partida que conecta al usuario con los ejercicios.
+ */
+class MainActivity : AppCompatActivity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+
+        // Activa el diseño de pantalla completa para aprovechar todo el panel
+        enableEdgeToEdge()
+        setContentView(R.layout.activity_main)
+
+        // CONFIGURACIÓN DE PADDING: Ajusta la vista para que no choque con la barra de estado
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
+            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
+            insets
+        }
+
+        // VINCULACIÓN: Obtenemos las referencias de los botones del XML
+        var ej1 = findViewById<Button>(R.id.btnMenuEjercicio1)
+        var ej2 = findViewById<Button>(R.id.btnMenuEjercicio2)
+        var ej3 = findViewById<Button>(R.id.btnMenuEjercicio3)
+
+        // EVENTOS DE NAVEGACIÓN: Al hacer click, se lanza la actividad correspondiente
+        ej1.setOnClickListener {
+            // Intent: Objeto que comunica el deseo de ir a otra pantalla
+            startActivity(Intent(this, Ejercicio1::class.java))
+        }
+        ej2.setOnClickListener {
+            startActivity(Intent(this, Ejercicio2::class.java))
+        }
+        ej3.setOnClickListener {
+            startActivity(Intent(this, Ejercicio3::class.java))
+        }
+    }
+}
+
+--------------------------------------------------------------------------------
+Nombre del archivo: Ejercicio1.kt
+Descripcion: Lógica para el cálculo de cobro de parquímetro según tiempo de uso.
+Enlace a otros archivos: activity_ejercicio1.xml (Layout), MainActivity.kt.
+Codigo completo:
+--------------------------------------------------------------------------------
+package com.example.trabajotnt
+
+import android.content.Intent
+import android.os.Bundle
+import android.widget.Button
+import android.widget.EditText
+import android.widget.TextView
+import android.widget.Toast
+import androidx.activity.enableEdgeToEdge
+import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
+
+class Ejercicio1 : AppCompatActivity() {
+    // Declaración de variables para manipular los componentes de la interfaz
+    private lateinit var txtMinutos: EditText
+    private lateinit var txvResultado: TextView
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
+        setContentView(R.layout.activity_ejercicio1)
+
+        // Ajuste de márgenes del sistema
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
+            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
+            insets
+        }
+
+        // Asignación de componentes desde el archivo XML
+        txtMinutos = findViewById(R.id.txtEj1Minutos)
+        txvResultado = findViewById(R.id.txvEj1Resultado)
+
+        var calcular = findViewById<Button>(R.id.btnEj1Calcular)
+        var menu = findViewById<Button>(R.id.btnEj1Menu)
+
+        // Funcionalidad para regresar al menú inicial
+        menu.setOnClickListener {
+            startActivity(Intent(this, MainActivity::class.java))
+            finish() // Cierra la actividad actual para no acumularla en memoria
+        }
+
+        // Al presionar calcular, se dispara la función de lógica
+        calcular.setOnClickListener {
+            calcularParquimetro()
+        }
+    }
+
+    /**
+     * FUNCIÓN DE NEGOCIO: Procesa los minutos y aplica la tarifa.
+     */
+    fun calcularParquimetro() {
+        val input = txtMinutos.text.toString()
+        // VALIDACIÓN: Evita errores si el usuario no escribe nada
+        if (input.isNotEmpty()) {
+            val minutos = input.toIntOrNull() ?: 0
+
+            // LÓGICA DE CÁLCULO:
+            // maxOf(0, ...) asegura que no tengamos minutos adicionales negativos
+            val minutosAdicionales = maxOf(0, minutos - 25)
+
+            // Tarifa base $2850 (hasta 25 min) + $28 por cada minuto que pase de 25
+            val total = 2850 + (minutosAdicionales * 28)
+
+            // SALIDA DE DATOS: Construcción de un mensaje detallado para el usuario
+            txvResultado.text = "Tarifa Base: 25min = $2850 " +
+                    "\nMinutoAdicional = $28 \n" +
+                    "Minutos Estacionado = $minutos\n"+
+                    "Minutos Adicionales = $minutosAdicionales \n" +
+                    "Total = $2850 + ($minutosAdicionales * $28) \n" +
+                    "Total a pagar: $$total CLP"
+
+            // Limpieza del campo de entrada para nuevos cálculos
+            txtMinutos.text.clear()
+        } else {
+            // MENSAJE DE ADVERTENCIA: Tipo Toast (pequeña burbuja informativa)
+            Toast.makeText(this, "Debe ingresar los minutos", Toast.LENGTH_SHORT).show()
+        }
+    }
+}
+
+--------------------------------------------------------------------------------
+Nombre del archivo: Ejercicio2.kt
+Descripcion: Calculadora de velocidad promedio convirtiendo metros a kilómetros y tiempo a horas.
+Enlace a otros archivos: activity_ejercicio2.xml (Layout), MainActivity.kt.
+Codigo completo:
+--------------------------------------------------------------------------------
+package com.example.trabajotnt
+
+import android.content.Intent
+import android.os.Bundle
+import android.widget.Button
+import android.widget.EditText
+import android.widget.TextView
+import android.widget.Toast
+import java.util.Locale
+import androidx.activity.enableEdgeToEdge
+import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
+
+class Ejercicio2 : AppCompatActivity() {
+    // Declaración de inputs para tiempo (min, seg, cent) y distancia (metros)
+    private lateinit var txtMinutos: EditText
+    private lateinit var txtSegundos: EditText
+    private lateinit var txtCentesimas: EditText
+    private lateinit var txtMetros: EditText
+    private lateinit var txvResultado: TextView
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
+        setContentView(R.layout.activity_ejercicio2)
+
+        // Ajuste visual para barras de navegación
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
+            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
+            insets
+        }
+
+        // Inicialización manual de las vistas
+        txtMinutos = findViewById(R.id.txtEj2Minutos)
+        txtSegundos = findViewById(R.id.txtEj2Segundos)
+        txtCentesimas = findViewById(R.id.txtEj2Centesimas)
+        txtMetros = findViewById(R.id.txtEj2Metros)
+        txvResultado = findViewById(R.id.txvEj2Resultado)
+
+        var calcular = findViewById<Button>(R.id.btnEj2Calcular)
+        var menu = findViewById<Button>(R.id.btnEj2Menu)
+
+        menu.setOnClickListener {
+            startActivity(Intent(this, MainActivity::class.java))
+            finish()
+        }
+
+        calcular.setOnClickListener {
+            calcularVelocidad()
+        }
+    }
+
+    /**
+     * PROCESAMIENTO MATEMÁTICO: Convierte unidades y aplica fórmula v = d / t.
+     */
+    fun calcularVelocidad() {
+        val sMin = txtMinutos.text.toString()
+        val sSeg = txtSegundos.text.toString()
+        val sCen = txtCentesimas.text.toString()
+        val sMet = txtMetros.text.toString()
+
+        // VALIDACIÓN: Requiere que el usuario llene todos los parámetros
+        if (sMin.isNotEmpty() && sSeg.isNotEmpty() && sCen.isNotEmpty() && sMet.isNotEmpty()) {
+            val minutos = sMin.toDoubleOrNull() ?: 0.0
+            val segundos = sSeg.toDoubleOrNull() ?: 0.0
+            val centesimas = sCen.toDoubleOrNull() ?: 0.0
+            val metros = sMet.toDoubleOrNull() ?: 0.0
+
+            // PASO 1: Unificar todo el tiempo a una sola unidad (segundos)
+            val tiempoSegundos = (minutos * 60) + segundos + (centesimas / 100)
+
+            // SEGURIDAD: Evita la división por cero si el tiempo es nulo
+            if (tiempoSegundos > 0) {
+                // PASO 2: Conversión a unidades de KM/H
+                val tiempoHoras = tiempoSegundos / 3600 // 1 hora = 3600 segundos
+                val distanciaKm = metros / 1000       // 1 km = 1000 metros
+                val velocidad = distanciaKm / tiempoHoras
+
+                // PASO 3: Formateo estético del resultado
+                val resultadoFormateado = String.format(Locale.US, "%.2f", velocidad)
+                val detalle = "En base a la distancia de $sMet metros, los minutos: $sMin, " +
+                        "segundos: $sSeg y centésimas: $sCen, el valor promedio es " +
+                        "$resultadoFormateado km/hr"
+
+                txvResultado.text = detalle
+
+                // PASO 4: Limpiar interfaz para el siguiente uso
+                txtMinutos.text.clear()
+                txtSegundos.text.clear()
+                txtCentesimas.text.clear()
+                txtMetros.text.clear()
+            } else {
+                Toast.makeText(this, "El tiempo debe ser mayor a 0", Toast.LENGTH_SHORT).show()
+            }
+        } else {
+            Toast.makeText(this, "Debe completar todos los campos", Toast.LENGTH_SHORT).show()
+        }
+    }
+}
+
+--------------------------------------------------------------------------------
+Nombre del archivo: Ejercicio3.kt
+Descripcion: Lógica condicional que multiplica o divide un número según su rango.
+Enlace a otros archivos: activity_ejercicio3.xml (Layout), MainActivity.kt.
+Codigo completo:
+--------------------------------------------------------------------------------
+package com.example.trabajotnt
+
+import android.content.Intent
+import android.os.Bundle
+import android.widget.Button
+import android.widget.EditText
+import android.widget.TextView
+import android.widget.Toast
+import java.util.Locale
+import androidx.activity.enableEdgeToEdge
+import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
+
+class Ejercicio3 : AppCompatActivity() {
+    private lateinit var txtNumero: EditText
+    private lateinit var txvResultado: TextView
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
+        setContentView(R.layout.activity_ejercicio3)
+
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
+            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
+            insets
+        }
+
+        txtNumero = findViewById(R.id.txtEj3Numero)
+        txvResultado = findViewById(R.id.txvEj3Resultado)
+
+        var calcular = findViewById<Button>(R.id.btnEj3Calcular)
+        var menu = findViewById<Button>(R.id.btnEj3Menu)
+
+        menu.setOnClickListener {
+            startActivity(Intent(this, MainActivity::class.java))
+            finish()
+        }
+
+        calcular.setOnClickListener {
+            calcularNumero()
+        }
+    }
+
+    /**
+     * LÓGICA DE DECISIÓN: Implementa la regla < 50 o >= 50.
+     */
+    fun calcularNumero() {
+        val input = txtNumero.text.toString()
+        if (input.isNotEmpty()) {
+            val numero = input.toDoubleOrNull() ?: 0.0
+
+            // VALIDACIÓN: Se requiere un número no negativo
+            if (numero >= 0) {
+                // flag para rastrear qué operación se realizó
+                var menorQue50 = false
+                var resultado = 0.0
+
+                // ESTRUCTURA DE DECISIÓN (IF-ELSE)
+                if (numero < 50) {
+                    resultado = numero * 3
+                    menorQue50 = true
+                } else {
+                    resultado = numero / 4
+                }
+
+                // MOSTRAR RESULTADO:
+                val resultadoFormateado = String.format(Locale.US, "%.2f", resultado)
+                var detalle = ""
+
+                // Construcción de la explicación didáctica del resultado
+                if(menorQue50){
+                    detalle = "En base al numero: $numero \nEl resultado es: \n$numero x 3 = $resultadoFormateado"
+                } else {
+                    detalle = "En base al numero: $numero \nEl resultado es \n$numero / 4 = $resultadoFormateado"
+                }
+
+                txvResultado.text = detalle
+                txtNumero.text.clear()
+            } else {
+                Toast.makeText(this, "El número debe ser positivo", Toast.LENGTH_SHORT).show()
+            }
+        } else {
+            Toast.makeText(this, "Debe ingresar un número", Toast.LENGTH_SHORT).show()
+        }
+    }
+}
+
+--------------------------------------------------------------------------------
+Nombre del archivo: AndroidManifest.xml
+Descripcion: Archivo de configuración del sistema que registra las pantallas y permisos.
+Enlace a otros archivos: Define MainActivity como la pantalla de inicio (LAUNCHER).
+Codigo completo:
+--------------------------------------------------------------------------------
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <application
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:theme="@style/Theme.TrabajoTNT">
+
+        <!-- Registro de Actividades (Pantallas) del sistema -->
+        <activity android:name=".Ejercicio3" android:exported="false" />
+        <activity android:name=".Ejercicio2" android:exported="false" />
+        <activity android:name=".Ejercicio1" android:exported="false" />
+
+        <!-- MainActivity configurada como punto de entrada (MAIN/LAUNCHER) -->
+        <activity android:name=".MainActivity" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+
+</manifest>
+
+
+--------------------------------------------------------------------------------
+DISEÑO DE PANTALLAS (INTERFAZ DE USUARIO)
+--------------------------------------------------------------------------------
+
+PANTALLA: MENÚ PRINCIPAL (MainActivity)
+-----------------------------------------
++---------------------------------------+
+|                                       |
+|        [      LOGO VIRGINIO      ]    |
+|        (imgLogoVirginio)              |
+|                                       |
+|             TRABAJO TNT               |
+|             (txvMenuTitulo)           |
+|                                       |
+|             INTEGRANTES               |
+|      Jorge Vera e Ignacio Gaete       |
+|                                       |
+|       +-----------------------+       |
+|       |      EJERCICIO 1      |       |
+|       +-----------------------+       |
+|          (btnMenuEjercicio1)          |
+|                                       |
+|       +-----------------------+       |
+|       |      EJERCICIO 2      |       |
+|       +-----------------------+       |
+|          (btnMenuEjercicio2)          |
+|                                       |
+|       +-----------------------+       |
+|       |      EJERCICIO 3      |       |
+|       +-----------------------+       |
+|          (btnMenuEjercicio3)          |
+|                                       |
++---------------------------------------+
+
+
+PANTALLA: EJERCICIO 1 (Parquímetro)
+-----------------------------------------
++---------------------------------------+
+|                          [ MENU ]     |
+|                       (btnEj1Menu)    |
+|                                       |
+|              EJERCICIO 1              |
+|            (txvEj1Titulo)             |
+|                                       |
+|              Parquímetro              |
+|           (txvEj1Descripcion)         |
+|                                       |
+|       [ Ingrese minutos...  ]         |
+|       (txtEj1Minutos)                 |
+|                                       |
+|           +-------------+             |
+|           |  CALCULAR   |             |
+|           +-------------+             |
+|           (btnEj1Calcular)            |
+|                                       |
+|  TOTAL A PAGAR:                       |
+|  $2850 + ...                          |
+|  (txvEj1Resultado)                    |
+|                                       |
++---------------------------------------+
+
+
+PANTALLA: EJERCICIO 2 (Velocidad)
+-----------------------------------------
++---------------------------------------+
+|                          [ MENU ]     |
+|                       (btnEj2Menu)    |
+|                                       |
+|              EJERCICIO 2              |
+|            (txvEj2Titulo)             |
+|                                       |
+|       [ Minutos             ]         |
+|       (txtEj2Minutos)                 |
+|                                       |
+|       [ Segundos            ]         |
+|       (txtEj2Segundos)                |
+|                                       |
+|       [ Centésimas          ]         |
+|       (txtEj2Centesimas)              |
+|                                       |
+|       [ Metros recorridos   ]         |
+|       (txtEj2Metros)                  |
+|                                       |
+|           +-------------+             |
+|           |  CALCULAR   |             |
+|           +-------------+             |
+|           (btnEj2Calcular)            |
+|                                       |
+|      VELOCIDAD PROMEDIO: ... km/hr    |
+|      (txvEj2Resultado)                |
+|                                       |
++---------------------------------------+
+
+
+PANTALLA: EJERCICIO 3 (Operaciones)
+-----------------------------------------
++---------------------------------------+
+|                          [ MENU ]     |
+|                       (btnEj3Menu)    |
+|                                       |
+|              EJERCICIO 3              |
+|            (txvEj3Titulo)             |
+|                                       |
+|       [ Ingrese número...   ]         |
+|       (txtEj3Numero)                  |
+|                                       |
+|           +-------------+             |
+|           |  CALCULAR   |             |
+|           +-------------+             |
+|           (btnEj3Calcular)            |
+|                                       |
+|  RESULTADO:                           |
+|  En base al numero X...               |
+|  (txvEj3Resultado)                    |
+|                                       |
+|                                       |
++---------------------------------------+
