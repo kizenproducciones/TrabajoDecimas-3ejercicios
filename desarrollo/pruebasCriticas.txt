@@ -1,0 +1,38 @@
+1. Pruebas para el Ejercicio 1 (Parquímetro)
+Caso Base (Límite): Ingresa 25. El resultado debe ser exactamente $2850.
+Caso Mínimo: Ingresa 0. El resultado debe ser $2850 (según la lógica de "0 a 25").
+Caso Adicional: Ingresa 26. El resultado debe ser $2878 ($2850 + $28).
+ 
+Prueba de Vacío: No ingreses nada y presiona "Calcular". Debe aparecer un Toast indicando que el campo es obligatorio (no debe cerrarse la app).
+ 
+Prueba de Limpieza: Después de calcular, verifica que el campo de texto se limpie automáticamente.
+2. Pruebas para el Ejercicio 2 (Velocidad)
+ 
+Caso de Atleta Real: Ingresa: Min: 0, Seg: 10, Cen: 0, Metros: 100.
+ 
+Resultado esperado: 36.0 km/hr (es la velocidad de un sprint de 100m en 10s).
+ 
+Caso de Tiempo Cero: Ingresa 0 en todos los campos de tiempo y 100 en metros.
+
+Resultado esperado: Un Toast que diga "El tiempo debe ser mayor a 0" (evita el error de división por cero).
+ 
+Prueba de Campos Incompletos: Llena 3 campos y deja uno vacío. Presiona "Calcular". Debe aparecer el Toast de advertencia.
+ 
+Prueba de Decimales: Ingresa metros con decimales (ej: 10.5). Verifica que el cálculo sea correcto (si el teclado te lo permite).
+3. Pruebas de Navegación y UX (General)
+ 
+Flujo de Regreso: Entra al Ejercicio 1, y luego presiona el botón físico de "Atrás" de tu celular.
+ 
+Resultado esperado: Debe volver al Menú Principal (esto funciona porque quitamos el finish()).
+ 
+Botón Menú: Dentro de cualquier ejercicio, presiona el botón "Menu" que creaste en la esquina superior. Debe llevarte al inicio.
+ 
+Restricción de Teclado: Toca cualquier campo de entrada.
+ 
+Resultado esperado: Solo debe aparecer el teclado numérico. No debería dejarte escribir letras (esto evita errores de formato).
+4. Pruebas de Resistencia (Stress Test)
+ 
+Entrada de puntos: Intenta ingresar solo un punto . en un campo y dale a calcular.
+ 
+Resultado esperado: Gracias a que usamos toDoubleOrNull(), la aplicación no se cerrará y simplemente tratará el valor como un error controlado o un cero.
+Recomendación Final: Si pasas estas pruebas, tu código está blindado contra los errores más comunes que los profesores buscan al evaluar

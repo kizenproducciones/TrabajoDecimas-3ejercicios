@@ -1,0 +1,29 @@
+genera un archivo de texto plano txt
+llamado resumenCodigosEje2Ateletico.txt
+CON INDENTACIONES QUE ESTRUCTUREN TODO EL CONTENIDO
+
+en la raiz del sistema de la siguiente manera:
+    en este archivo incorporar todo el codigo clave del sistema ordenandolo
+    por:
+        nombre del archivo:, 
+        Descripcion:,
+        Enlace a otros archvos:,
+        codigo completo: (de cada archivo)
+            sin omitir nada (ni los comentarios) 
+            e incorporando comentarios aclarativos de los bloques de codigo didacticamente....
+        para los archivos de sistema la misma estructura y si no es necesario no poner su codigo.
+        y agrega el dibujo de las pantallas de cada archivo .kt 
+            que ocupe un xml Y QUE QUEDEN BIEN ENMARCADOS 
+            para no tener que correjir eso...
+            (un cuadrado como cuadrado o un rectangulo como rectangulo como borde del dibujo de la pantalla)
+            presentando los nombres de
+                 los botones textos y nombres de las variables en esos objetos textview textEdit 
+                 en el fondo es la pantalla que se vera en el celular.
+    INCORPORAR EN LA CABECERA DEL ARCHIVO:
+        funcionalidades: 
+            Describir todas las funcionalidades de este codigo de manera compacta 
+            completa pero sin omitir.  
+            Y SIN OMITIR TAMBIEN LOS COMENTARIOS DE CODIGO EXPLICATIVOS 
+            QUE APARECEN EN EL CODIGO Y EL MISMO CODIGO COMENTADO 
+            QUE PUEDA APARECER Y LOS COMENTARIOS QUE YO HE DEJADO
+

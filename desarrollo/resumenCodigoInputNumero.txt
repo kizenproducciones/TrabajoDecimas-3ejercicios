@@ -1,0 +1,228 @@
+Resumen del Sistema: NumeroInput
+
+INDICE DE CONTENIDOS E INDENTACIONES ESTRUCTURALES
+
+FUNCIONALIDADES:
+    El sistema permite realizar operaciones matemáticas basadas en un número ingresado por el usuario.
+    Sus funciones principales son:
+        - Entrada de Datos: El usuario ingresa un número a través de un campo de texto editable.
+        - Lógica de Cálculo Dinámica:
+            - Si el número es menor a 50, se multiplica por 3.
+            - Si el número es igual o mayor a 50, se divide por 4.
+        - Visualización de Resultados: Se muestra el valor obtenido en un componente de texto dedicado.
+        - Notificaciones (Toast): Se informa didácticamente la operación realizada mediante un mensaje emergente.
+        - Cierre de Aplicación: Un botón específico permite finalizar todos los procesos y salir del sistema.
+    NOTAS SOBRE COMENTARIOS:
+        - Se han respetado los comentarios "COMP" para componentes y bloques de lógica de clic.
+        - Se incluyen explicaciones didácticas en cada bloque para facilitar el aprendizaje.
+
+----------------------------------------------------------------------------------------------------
+
+NOMBRE DEL ARCHIVO: MainActivity.kt
+DESCRIPCIÓN:
+    Actividad principal que controla la lógica de negocio, la interacción con el usuario y la gestión del ciclo de vida de la pantalla única.
+ENLACE A OTROS ARCHIVOS:
+    - Diseñado en: activity_main.xml
+    - Manifiesto: AndroidManifest.xml
+    - Recursos de texto: strings.xml
+CÓDIGO COMPLETO:
+
+package com.example.numeroinput
+
+import android.os.Bundle
+import android.widget.Button
+import android.widget.EditText
+import android.widget.TextView
+import android.widget.Toast
+import androidx.activity.enableEdgeToEdge
+import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
+
+/**
+ * MainActivity: Clase principal donde se define el comportamiento de la aplicación.
+ * Hereda de AppCompatActivity para asegurar compatibilidad con versiones anteriores de Android.
+ */
+class MainActivity : AppCompatActivity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+
+        // Habilita el diseño de borde a borde (pantalla completa)
+        enableEdgeToEdge()
+
+        // Vincula este archivo de código con su respectivo archivo de diseño XML
+        setContentView(R.layout.activity_main)
+
+        // Ajusta el padding para que el contenido no quede oculto bajo las barras del sistema (estado/navegación)
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
+            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
+            insets
+        }
+
+        // --- SECCIÓN DE VINCULACIÓN DE COMPONENTES (COMP) ---
+        // Se instancian los objetos de la interfaz para poder manipularlos por código.
+        val btnCalc = findViewById<Button>(R.id.btnCalculo)      // Botón de cálculo
+        val btnSalir = findViewById<Button>(R.id.btnSalir)      // Botón de cierre
+        val txvResultado = findViewById<TextView>(R.id.txvResultado) // Etiqueta donde se verá el número final
+        val txtNum = findViewById<EditText>(R.id.txtNumero)    // Campo de entrada de la cifra
+
+        // --- LÓGICA DEL BOTÓN DE CÁLCULO ---
+        // Se define qué sucede cuando el usuario presiona "Calculo"
+        btnCalc.setOnClickListener {
+            // Lectura y validación: obtenemos el texto, lo pasamos a entero o devolvemos 0 si está vacío
+            val num = txtNum.text.toString().toIntOrNull() ?: 0
+            var respuesta = 0
+
+            // Estructura de decisión didáctica:
+            if(num < 50) {
+                // Caso menor a 50: Triplicar el valor
+                respuesta = num * 3
+                mensaje("$num x 3 = $respuesta") // Feedback visual del proceso
+            } else {
+                // Caso 50 o mayor: Cuarta parte del valor
+                respuesta = num / 4
+                mensaje("$num / 4 = $respuesta") // Feedback visual del proceso
+            }
+
+            // Despliegue del resultado final en la interfaz
+            if(respuesta >= 0) {
+                txvResultado.text = respuesta.toString()
+            }
+        }
+
+        // --- LÓGICA DEL BOTÓN SALIR ---
+        // Finaliza la actividad y todas las actividades vinculadas en el stack de la aplicación.
+        btnSalir.setOnClickListener {
+            finishAffinity()
+        }
+    }
+
+    /**
+     * Función didáctica para mostrar mensajes tipo Toast de forma centralizada.
+     * @param texto El contenido del mensaje a mostrar.
+     */
+    fun mensaje(texto: String) {
+        Toast.makeText(this, texto, Toast.LENGTH_LONG).show()
+    }
+}
+
+DISEÑO DE PANTALLA (INTERFAZ):
+    * Representación visual del archivo activity_main.xml *
+
+    ____________________________________________________
+    |                                                  |
+    |                                   [ x ] btnSalir |
+    |                                                  |
+    |                  Calculo Número                  |
+    |                   (textView)                     |
+    |                                                  |
+    |                                                  |
+    |                  [ ___________ ]                 |
+    |                    txtNumero                     |
+    |                                                  |
+    |                                                  |
+    |                   [ Calculo ]                    |
+    |                   btnCalculo                     |
+    |                                                  |
+    |                                                  |
+    |                    Resultado                     |
+    |                  txvResultado                    |
+    |__________________________________________________|
+
+----------------------------------------------------------------------------------------------------
+
+NOMBRE DEL ARCHIVO: activity_main.xml
+DESCRIPCIÓN:
+    Archivo de recursos que define la disposición física de los elementos en la pantalla (UI) usando ConstraintLayout.
+ENLACE A OTROS ARCHIVOS:
+    - Controlado por: MainActivity.kt
+    - Define IDs usados en el código: btnCalculo, btnSalir, txvResultado, txtNumero.
+CÓDIGO COMPLETO:
+
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".MainActivity">
+
+    <!-- Título de la aplicación -->
+    <TextView
+        android:id="@+id/textView"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="144dp"
+        android:layout_marginTop="66dp"
+        android:text="Calculo N{umero"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- Campo para ingresar el número. Se restringe a entrada numérica -->
+    <EditText
+        android:id="@+id/txtNumero"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="88dp"
+        android:layout_marginTop="46dp"
+        android:ems="10"
+        android:inputType="number"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/textView" />
+
+    <!-- Botón que dispara la lógica de cálculo -->
+    <Button
+        android:id="@+id/btnCalculo"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="144dp"
+        android:layout_marginTop="54dp"
+        android:text="Calculo"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/txtNumero" />
+
+    <!-- Etiqueta que muestra el resultado calculado -->
+    <TextView
+        android:id="@+id/txvResultado"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="150dp"
+        android:layout_marginTop="52dp"
+        android:text="Resultado"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/btnCalculo" />
+
+    <!-- Botón pequeño en la esquina superior para cerrar la App -->
+    <Button
+        android:id="@+id/btnSalir"
+        android:layout_width="64dp"
+        android:layout_height="48dp"
+        android:text="x"
+        tools:layout_editor_absoluteX="321dp"
+        tools:layout_editor_absoluteY="13dp" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
+
+----------------------------------------------------------------------------------------------------
+
+NOMBRE DEL ARCHIVO: AndroidManifest.xml (Archivo de Sistema)
+DESCRIPCIÓN:
+    Define las características fundamentales de la aplicación ante el sistema operativo Android.
+ENLACE A OTROS ARCHIVOS:
+    - Apunta a: MainActivity como punto de entrada.
+    - Define el tema: Theme.NumeroInput.
+
+----------------------------------------------------------------------------------------------------
+
+NOMBRE DEL ARCHIVO: themes.xml / colors.xml / strings.xml (Archivos de Sistema)
+DESCRIPCIÓN:
+    Contienen las definiciones estéticas (colores, temas) y textos literales del sistema.
+ESTRUCTURA:
+    - strings.xml: Define el nombre público "NumeroInput".
+    - colors.xml: Define colores base (Blanco y Negro).
+    - themes.xml: Aplica el estilo visual Material 3 al sistema.
+
+----------------------------------------------------------------------------------------------------
+Fin del Resumen del Código - Estructurado Didácticamente

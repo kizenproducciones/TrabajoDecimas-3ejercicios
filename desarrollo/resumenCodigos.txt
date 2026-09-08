@@ -1,0 +1,55 @@
+
+POR PUNTOS    
+    Ejercicio 1
+        https://github.com/sintesisLabEstudio/ParquimetroAPP/tree/main/ParquimetroApp
+            Usted se debe estacionar en un parquímetro, el cual tiene la siguiente tarifa: 
+                De 0 a 25 minutos = $2850. 
+                El valor del minuto adicional es de $28. 
+                Genere un programa que calcule la cantidad de pesos (CLP) 
+                que debe cancelar al parquímetro por estar estacionado por 
+                N minutos, donde N debe ser ingresado por el usuario.
+                Al ingresar el valor, este no debe estar vacío.
+                Solo debe mostrar el último resultado ingresado.
+    Ejercicio 2 
+        https://github.com/sintesisLabEstudio/Atletico/tree/main/ejercicio2AtleticoV0
+            En una competencia atlética de velocidad 
+                el tiempo se mide en minutos, segundos y centésimas de segundo 
+                y el espacio recorrido se mide en metros. 
+                Diseñe un programa para determinar 
+                la velocidad promedio de un atleta en km/hr. 
+                Considere que: 1 hora = 60 minutos, 1 minuto = 60 segundos, 1 segundo = 100 centésimas de segundo, 1 kilometro = 1000 metros. Todos los datos requeridos son ingresados por el usuario. Para calcular el promedio se divide la distancia (km) por el tiempo (hr).
+    Ejercicio 3
+        https://github.com/sintesisLabEstudio/InputNumero2d2/tree/main/ejercicio3Numero
+
+            Hacer un programa en el cual:
+            -	Ingrese un número, el cual no puede estar vacío. 
+            -	Si el número ingresado es menor a 50, 
+                    entonces se triplica,
+                    en caso contrario, se divide por 4. 
+    INPORTANTE IMPRIMIR LOS RESUMENES para ayuda en certamen 
+        PARQUIMETRO 
+            https://github.com/sintesisLabEstudio/ParquimetroAPP/blob/main/resumenCodigoParquimetro.txt
+        ATLETICO 
+            https://github.com/sintesisLabEstudio/Atletico/blob/main/ejercicio2AtleticoV0/resumenCodigosEje2Ateletico.txt
+        INPUT NUMERO 
+            https://github.com/sintesisLabEstudio/InputNumero2d2/blob/main/ejercicio3Numero/resumenCodigoInputNumero.txt
+    FALTA:
+        1- testear el codigo funcional y validaciones 
+        2 -incorporar (en las pantallas principales de cada uno)
+            Logo 
+            fecha 
+            carrera
+            Ramo 
+            Profesor 
+            Estudiantes 
+De los ejercicios siguientes que nos dieron tambien es bueno tener el resumen del codigo para print
+    EJERCICIOS 1 D 2 MENU 
+        REPO
+            https://github.com/sintesisLabEstudio/Ejercicios1d2-Menu/tree/main/ejercicio1APP-v3
+        RESUMEN para impresion     
+            https://github.com/sintesisLabEstudio/Ejercicios1d2-Menu/blob/main/ejercicio1APP-v3/resumenCodigosEjercicio1.txt
+    EJERCICIOS 2 D 2 USUARIOS
+        REPO
+            https://github.com/sintesisLabEstudio/ejercicio2d2-Usuarios
+        RESUMEN para impresion 
+            https://github.com/sintesisLabEstudio/ejercicio2d2-Usuarios/blob/main/ejercicio2APP-v1/resumenCodigosEjeUsuarios-v0.txt
